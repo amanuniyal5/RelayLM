@@ -1,0 +1,43 @@
+{
+  "host": "gnode017",
+  "python": "3.12.16",
+  "torch": "2.4.1+cu118",
+  "torch_cuda": "11.8",
+  "cudnn": 90100,
+  "arch_list": [
+    "sm_50",
+    "sm_60",
+    "sm_70",
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_37",
+    "sm_90"
+  ],
+  "devices": [
+    {
+      "device": "cuda:0",
+      "name": "NVIDIA GeForce GTX 1080 Ti",
+      "capability": "sm_61",
+      "memory_gb": 10.9,
+      "supported_by_build": true,
+      "repeatable": true,
+      "fingerprint": "7659616c4b87e067"
+    }
+  ],
+  "checks": {
+    "deterministic_mode": true,
+    "import_grpc": true,
+    "import_google.protobuf": true,
+    "import_transformers": true,
+    "import_numpy": true,
+    "cuda_available": true,
+    "cuda:0_supported": true,
+    "cuda:0_repeatable": true
+  },
+  "grpc": "1.66.2",
+  "google.protobuf": "5.27.2",
+  "transformers": "4.46.3",
+  "numpy": "1.26.4",
+  "ok": true
+}

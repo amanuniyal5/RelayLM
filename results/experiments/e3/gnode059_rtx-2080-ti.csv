@@ -1,0 +1,4 @@
+run,host,gpu,test,pause_s,rep,drop,delay_ms,methods,lease_s,margin_s,recovered,detect_s,exact_requests,requests,client_errors,stale_rejected,retries,duplicates_rejected,repeats,false_failures,throughput_tok_s,client_max_gap_s
+20261108-164819,gnode059,NVIDIA GeForce RTX 2080 Ti,heartbeat-drop,,0,0.2,,Heartbeat,2.0,0.5,0,,44,44,0,0,,,,0,40.5,0.176
+20261108-164819,gnode059,NVIDIA GeForce RTX 2080 Ti,heartbeat-drop,,0,0.5,,Heartbeat,2.0,0.5,8,,16,16,0,20,,,,9,11.98,13.417
+20261108-164819,gnode059,NVIDIA GeForce RTX 2080 Ti,heartbeat-drop,,0,0.7,,Heartbeat,2.0,0.5,12,,1,4,3,17,,,,45,1.09,42.065

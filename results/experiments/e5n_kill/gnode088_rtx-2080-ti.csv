@@ -1,0 +1,7 @@
+run,host,gpu,setup,victim,victim_host,strategy,k,trial,kill_after_tokens,killed,requests,exact_requests,client_errors,client_max_gap_s,detect_s,wait_s,reconfigure_s,catch_up_s,checkpoint_query_s,kept_tokens,replayed_tokens,replayed_requests,replay_mismatches,replaced,recovered
+20261119-094306,gnode088,NVIDIA GeForce RTX 2080 Ti,C4-other,stage1,gnode088,C,4,0,64,True,8,8,0,3.543,2.5701,0.0005,0.0768,0.8895,0.0025,124,23,8,0,stage1->standby,True
+20261119-094306,gnode088,NVIDIA GeForce RTX 2080 Ti,C4-other,standby,gnode059,C,4,1,96,True,8,8,0,3.022,2.5767,0.0005,0.0461,0.6159,0.0017,156,23,8,0,standby->stage1,True
+20261119-094306,gnode088,NVIDIA GeForce RTX 2080 Ti,C4-other,stage1,gnode088,C,4,2,128,True,8,8,0,3.312,2.5178,0.0005,0.083,0.6792,0.0022,192,18,8,0,stage1->standby,True
+20261119-094306,gnode088,NVIDIA GeForce RTX 2080 Ti,A-other,stage1,gnode059,A,,0,64,True,8,8,0,8.83,2.6515,5.0654,0.0092,1.4459,0.0,0,67,8,0,,True
+20261119-094306,gnode088,NVIDIA GeForce RTX 2080 Ti,A-other,stage1,gnode059,A,,1,96,True,8,8,0,10.068,2.7338,5.2488,0.0088,2.021,0.0,0,98,8,0,,True
+20261119-094306,gnode088,NVIDIA GeForce RTX 2080 Ti,A-other,stage1,gnode059,A,,2,128,True,8,8,0,9.81,2.7361,4.8674,0.0087,2.4115,0.0,0,131,8,0,,True

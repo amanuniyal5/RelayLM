@@ -1,0 +1,34 @@
+run,host,gpu,test,pause_s,rep,drop,delay_ms,methods,lease_s,margin_s,recovered,detect_s,exact_requests,requests,client_errors,stale_rejected,retries,duplicates_rejected,repeats,false_failures,throughput_tok_s,client_max_gap_s
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,0.5,0,,,,2.0,0.5,False,,1,1,0,0,,,,,,0.574
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,0.5,1,,,,2.0,0.5,False,,1,1,0,0,,,,,,0.58
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,0.5,2,,,,2.0,0.5,False,,1,1,0,0,,,,,,0.581
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,1.0,0,,,,2.0,0.5,False,,1,1,0,0,,,,,,1.086
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,1.0,1,,,,2.0,0.5,False,,1,1,0,0,,,,,,1.086
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,1.0,2,,,,2.0,0.5,False,,1,1,0,0,,,,,,1.075
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,1.5,0,,,,2.0,0.5,False,,1,1,0,0,,,,,,1.591
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,1.5,1,,,,2.0,0.5,False,,1,1,0,0,,,,,,1.591
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,1.5,2,,,,2.0,0.5,False,,1,1,0,0,,,,,,1.586
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,2.0,0,,,,2.0,0.5,False,,1,1,0,0,,,,,,2.074
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,2.0,1,,,,2.0,0.5,False,,1,1,0,0,,,,,,2.086
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,2.0,2,,,,2.0,0.5,False,,1,1,0,0,,,,,,2.086
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,2.5,0,,,,2.0,0.5,True,2.686,1,1,0,0,,,,,,3.179
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,2.5,1,,,,2.0,0.5,True,2.667,1,1,0,0,,,,,,3.107
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,2.5,2,,,,2.0,0.5,True,2.556,1,1,0,0,,,,,,3.007
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,3.0,0,,,,2.0,0.5,True,2.57,1,1,0,0,,,,,,3.288
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,3.0,1,,,,2.0,0.5,True,2.602,1,1,0,0,,,,,,3.31
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,3.0,2,,,,2.0,0.5,True,2.585,1,1,0,0,,,,,,3.147
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,4.0,0,,,,2.0,0.5,True,2.57,1,1,0,0,,,,,,3.381
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,4.0,1,,,,2.0,0.5,True,2.678,1,1,0,0,,,,,,3.27
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,pause,4.0,2,,,,2.0,0.5,True,2.682,1,1,0,0,,,,,,3.48
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,drop,,0,0.0,0.0,Forward ReportTokens,2.0,0.5,False,,20,20,0,0,0,0,0,,77.06,0.408
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,drop,,0,0.0,5.0,Forward ReportTokens,2.0,0.5,False,,20,20,0,0,0,0,0,,76.86,0.303
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,drop,,0,0.0,20.0,Forward ReportTokens,2.0,0.5,False,,20,20,0,0,0,0,0,,59.44,0.375
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,drop,,0,0.01,0.0,Forward ReportTokens,2.0,0.5,False,,20,20,0,0,4,0,4,,66.75,1.254
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,drop,,0,0.01,5.0,Forward ReportTokens,2.0,0.5,False,,20,20,0,0,9,0,13,,56.41,1.327
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,drop,,0,0.01,20.0,Forward ReportTokens,2.0,0.5,False,,20,20,0,0,9,0,13,,44.57,1.478
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,drop,,0,0.05,0.0,Forward ReportTokens,2.0,0.5,False,,20,20,0,0,32,0,39,,36.24,3.417
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,drop,,0,0.05,5.0,Forward ReportTokens,2.0,0.5,False,,20,20,0,0,37,0,50,,30.19,3.534
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,drop,,0,0.05,20.0,Forward ReportTokens,2.0,0.5,False,,20,20,0,0,37,0,50,,26.77,3.613
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,drop,,0,0.1,0.0,Forward ReportTokens,2.0,0.5,False,,20,20,0,0,85,0,104,,10.49,15.614
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,drop,,0,0.1,5.0,Forward ReportTokens,2.0,0.5,True,,20,20,0,0,84,0,115,,13.42,30.249
+20261108-143455,gnode058,NVIDIA GeForce RTX 2080 Ti,drop,,0,0.1,20.0,Forward ReportTokens,2.0,0.5,False,,20,20,0,0,85,0,117,,15.36,10.674

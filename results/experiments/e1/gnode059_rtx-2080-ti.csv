@@ -1,0 +1,13 @@
+run,host,gpu,strategy,k,batch,seed,trial,victim,kill_after_tokens,requests,exact_requests,token_match_rate,first_divergence,client_errors,client_max_gap_s,detect_s,wait_s,reconfigure_s,catch_up_s,checkpoint_query_s,kept_tokens,replayed_tokens,replayed_requests,replay_mismatches,replaced,recovered
+20261108-164404,gnode059,NVIDIA GeForce RTX 2080 Ti,C,4,1,1,0,stage0,58,1,1,1.0,0,0,2.789,2.7497,0.0005,0.0349,0.2757,0.0018,176,1,1,0,stage0->standby,True
+20261108-164404,gnode059,NVIDIA GeForce RTX 2080 Ti,C,4,1,1,1,stage1,7,1,1,1.0,0,0,2.87,2.5905,0.0005,0.0104,0.2932,0.0019,49,2,1,0,stage1->stage0,True
+20261108-164404,gnode059,NVIDIA GeForce RTX 2080 Ti,C,4,32,1,0,stage2,588,32,32,1.0,0,0,3.742,2.5287,0.0006,0.1107,1.0625,0.0022,983,60,28,0,stage2->stage1,True
+20261108-164404,gnode059,NVIDIA GeForce RTX 2080 Ti,C,4,32,1,1,stage1,516,32,32,1.0,0,0,4.156,2.6688,0.0005,0.1094,1.3386,0.0023,919,59,28,0,stage1->stage2,True
+20261108-164404,gnode059,NVIDIA GeForce RTX 2080 Ti,C,4,1,2,0,stage0,6,1,1,1.0,0,0,2.432,2.6115,0.0005,0.0116,0.1855,0.0021,19,1,1,0,stage0->stage1,True
+20261108-164404,gnode059,NVIDIA GeForce RTX 2080 Ti,C,4,1,2,1,stage2,25,1,1,1.0,0,0,2.509,2.5705,0.0005,0.0118,0.0,0.002,36,0,1,0,stage2->stage0,True
+20261108-164404,gnode059,NVIDIA GeForce RTX 2080 Ti,C,4,32,2,0,stage1,385,32,32,1.0,0,0,3.928,2.5486,0.0006,0.0914,1.1307,0.0022,839,52,30,0,stage1->stage2,True
+20261108-164404,gnode059,NVIDIA GeForce RTX 2080 Ti,C,4,32,2,1,standby,345,32,32,1.0,0,0,1.614,0.0,0.0047,0.1853,1.1349,0.0014,787,64,30,0,standby->stage1,True
+20261108-164404,gnode059,NVIDIA GeForce RTX 2080 Ti,C,4,1,3,0,stage0,38,1,1,1.0,0,0,2.687,2.7463,0.0004,0.0225,0.3018,0.0018,156,1,1,0,stage0->standby,True
+20261108-164404,gnode059,NVIDIA GeForce RTX 2080 Ti,C,4,1,3,1,stage1,42,1,1,1.0,0,0,0.707,0.0,0.0041,0.0095,0.2837,0.0012,48,1,1,0,stage1->stage0,True
+20261108-164404,gnode059,NVIDIA GeForce RTX 2080 Ti,C,4,32,3,0,stage2,768,32,32,1.0,0,0,3.452,2.59,0.0007,0.1145,0.8094,0.0023,1207,22,28,0,stage2->stage1,True
+20261108-164404,gnode059,NVIDIA GeForce RTX 2080 Ti,C,4,32,3,1,standby,195,32,32,1.0,0,0,3.621,2.5199,0.0004,0.1105,0.916,0.0018,721,36,32,0,standby->stage2,True

@@ -1,0 +1,10 @@
+# Everything except PyTorch, which scripts/setup_env.sh installs from the right index
+# (cu118 on Ada, cpu on laptops).
+grpcio==1.66.2
+grpcio-tools==1.66.2
+protobuf==5.27.2  # must match the protoc bundled with grpcio-tools 1.66.2
+numpy==1.26.4
+transformers==4.46.3
+huggingface_hub==0.26.2
+pytest==8.3.3
+matplotlib==3.9.2

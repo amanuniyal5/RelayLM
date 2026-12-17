@@ -1,0 +1,59 @@
+{
+  "host": "gnode042",
+  "gpu": "NVIDIA GeForce GTX 1080 Ti",
+  "golden": "golden/Qwen--Qwen2.5-1.5B/gtx-1080-ti.jsonl",
+  "max_new_tokens": 64,
+  "stages": 3,
+  "created": "20261108-162404",
+  "own_single_process": {
+    "prompts": 20,
+    "exact_matches": 20,
+    "token_match_rate": 1.0,
+    "first_divergences": [],
+    "seconds": 58.6
+  },
+  "mb3": {
+    "one_at_a_time": {
+      "prompts": 20,
+      "exact_matches": 20,
+      "token_match_rate": 1.0,
+      "first_divergences": []
+    },
+    "all_at_once": {
+      "prompts": 20,
+      "exact_matches": 20,
+      "token_match_rate": 1.0,
+      "first_divergences": []
+    },
+    "load": {
+      "requests": 48,
+      "completed": 48,
+      "errors": 0,
+      "tokens": 2481,
+      "wall_s": 21.948,
+      "throughput_tok_s": 113.04,
+      "ttft_ms_p50": 683.8,
+      "ttft_ms_p99": 838.2,
+      "latency_s_p50": 21.775,
+      "latency_s_p99": 21.937,
+      "ms_per_token_mean": 349.09
+    }
+  },
+  "mb1": {
+    "load": {
+      "requests": 48,
+      "completed": 48,
+      "errors": 0,
+      "tokens": 2481,
+      "wall_s": 54.879,
+      "throughput_tok_s": 45.21,
+      "ttft_ms_p50": 1132.2,
+      "ttft_ms_p99": 41852.5,
+      "latency_s_p50": 41.699,
+      "latency_s_p99": 54.814,
+      "ms_per_token_mean": 581.8
+    }
+  },
+  "speedup": 2.5,
+  "pass": true
+}

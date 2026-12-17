@@ -1,0 +1,272 @@
+// RelayLM wire protocol. Frozen in Phase 0: add new fields with new numbers, never renumber
+// or reuse one, so older and newer processes still understand each other.
+//
+// Rules every message follows:
+// - Every pipeline message carries the configuration `epoch`. A receiver rejects any
+//   message whose epoch is below its current one (fencing). Leases only detect failures;
+//   epochs are what stop a stale worker.
+// - Every per-request entry carries `request_id` and `step`: the number of tokens this
+//   request had generated before the iteration. Step 0 is the prefill (it produces
+//   generated token 1); step n produces token n+1. (request_id, step) is the dedup key.
+// - Tensors travel as raw little-endian bytes with a dtype name and shape (see Tensor).
+//
+// Message names from the scope report map to these messages:
+//   Submit -> SubmitRequest, TokenStream -> stream of TokenEvent, ForwardBatch -> ForwardBatch,
+//   TokenResult -> TokenResult, Credit -> Credit, Heartbeat -> HeartbeatRequest,
+//   Reconfigure -> ReconfigureRequest, CheckpointKV -> CheckpointKV, Release -> ReleaseRequest.
+
+syntax = "proto3";
+
+package relaylm.rpc;
+
+// ---------------------------------------------------------------- shared
+
+message Tensor {
+  string dtype = 1;           // "float32", "float16", "bfloat16", "int64", "int32", "uint8", "bool"
+  repeated int64 shape = 2;
+  bytes data = 3;             // little-endian, C order, exactly prod(shape) * itemsize bytes
+}
+
+// Reply to any one-way pipeline message.
+message Ack {
+  bool accepted = 1;
+  uint64 current_epoch = 2;   // receiver's epoch, so a stale sender learns it is fenced
+  string reason = 3;          // set when accepted is false
+}
+
+// ---------------------------------------------------------------- client <-> coordinator
+
+message SubmitRequest {
+  string client_request_id = 1;      // chosen by the client; resubmitting the same id is idempotent
+  string prompt = 2;                 // either prompt text...
+  repeated int64 prompt_token_ids = 3; // ...or token ids (used by tests and the load generator)
+  uint32 max_new_tokens = 4;
+  uint32 resume_from_step = 5;       // after a dropped stream, resend tokens from this step on
+}
+
+message TokenEvent {
+  string request_id = 1;
+  uint32 step = 2;                   // 1-based index of the generated token; 0 = no token
+                                     // in this event (explicit failure or cancellation)
+  int64 token_id = 3;
+  string text = 4;                   // decoded piece, may be empty
+  bool finished = 5;                 // last event of the request
+  string finish_reason = 6;          // "eos", "length" or "error"
+  string error = 7;                  // explicit failure; set only with finish_reason "error"
+}
+
+// ---------------------------------------------------------------- pipeline (stage -> stage)
+
+// One request's place inside a micro-batch.
+message RequestSlot {
+  string request_id = 1;
+  uint32 step = 2;
+  uint32 num_tokens = 3;             // tokens this request adds in this iteration (prompt length or 1)
+  uint32 kv_length = 4;              // tokens already in this request's KV cache before this iteration
+}
+
+message ForwardBatch {
+  uint64 epoch = 1;
+  uint64 batch_id = 2;               // micro-batch id; with epoch, makes retries idempotent
+  repeated RequestSlot slots = 3;
+  Tensor token_ids = 4;              // only to the first stage: [total_tokens] int64
+  Tensor hidden = 5;                 // to later stages: [total_tokens, hidden_size]
+}
+
+// ---------------------------------------------------------------- last stage -> coordinator
+
+message TokenOut {
+  string request_id = 1;
+  uint32 step = 2;
+  int64 token_id = 3;
+}
+
+message TokenResult {
+  uint64 epoch = 1;
+  uint64 batch_id = 2;
+  repeated TokenOut tokens = 3;
+}
+
+// ---------------------------------------------------------------- flow control (flows upstream)
+
+message Credit {
+  uint64 epoch = 1;
+  string from_worker = 2;            // the stage granting the credit
+  uint32 credits = 3;                // micro-batches it can accept now
+}
+
+// ---------------------------------------------------------------- membership
+
+message HeartbeatRequest {
+  string worker_id = 1;
+  string role = 2;                   // "stage" or "standby"
+  string address = 3;                // host:port of the worker's gRPC server
+  string gpu_name = 4;
+  uint64 incarnation = 5;            // unique per process start; a restarted worker gets a new one
+  uint64 epoch_seen = 6;             // latest epoch this worker has applied
+  map<string, double> stats = 7;     // the worker's counters (batches, bytes sent, ...)
+}
+
+message HeartbeatReply {
+  bool accepted = 1;                 // false: coordinator declared this incarnation failed
+  uint32 lease_ms = 2;
+  uint64 current_epoch = 3;
+  string reason = 4;
+}
+
+// ---------------------------------------------------------------- configuration
+
+// How many KV positions of a request someone holds, or should keep.
+message KVLength {
+  string request_id = 1;
+  uint32 kv_length = 2;              // positions [0, kv_length)
+}
+
+// Installs a new epoch on one worker. From then on it accepts only messages of this epoch.
+//
+// role "stage": the worker serves [layer_start, layer_end), loading the layers if it
+// doesn't hold them yet (a promoted spare). Its KV cache keeps exactly the requests in
+// `keep`, each cut to kv_length positions; everything else is dropped. A survivor cuts its
+// own cache; with `restore` (a replacement) the cache is filled from the worker's
+// checkpoints instead: host RAM on the standby (strategy C), local disk on a restarted
+// stage (strategy B). An empty `keep` drops the whole cache (strategy A).
+//
+// role "standby": the worker serves no layers and accepts KV checkpoints of this epoch.
+message ReconfigureRequest {
+  uint64 epoch = 1;                  // new epoch; strictly greater than any earlier one
+  string worker_id = 2;
+  string role = 3;                   // "stage" or "standby"
+  uint32 layer_start = 4;            // [layer_start, layer_end)
+  uint32 layer_end = 5;
+  string next_hop = 6;               // host:port of the next stage; empty for the last stage
+  bool is_first = 7;
+  bool is_last = 8;
+  string coordinator = 9;            // where the last stage sends TokenResult
+  repeated KVLength keep = 10;       // every running request, with the KV length to keep
+  bool restore = 11;                 // fill the KV of `keep` from this worker's checkpoints
+  string checkpoint_to = 12;         // strategy C: stream KV checkpoints to this standby
+  uint32 checkpoint_interval = 13;   // checkpoint after every k-th step (0 = never)
+  bool checkpoint_local = 14;        // strategy B: write KV checkpoints to local disk
+  string run_id = 15;                // checkpoints of other runs are never restored
+}
+
+message ReleaseRequest {
+  uint64 epoch = 1;
+  repeated string request_ids = 2;   // free these requests' KV slots
+}
+
+// ---------------------------------------------------------------- checkpointing (stage -> standby)
+
+message CheckpointKV {
+  uint64 epoch = 1;
+  string from_worker = 2;
+  string request_id = 3;
+  uint32 step = 4;                   // checkpoint is complete up to and including this step
+  uint32 layer_start = 5;
+  uint32 layer_end = 6;
+  uint32 token_start = 7;            // incremental: positions [token_start, token_end)
+  uint32 token_end = 8;
+  Tensor keys = 9;                   // [layers, kv_heads, tokens, head_dim]
+  Tensor values = 10;
+}
+
+// Several checkpoint pieces in one call. A piece is stored only if it continues (or
+// overlaps) what the standby already holds, so the stored KV is always a prefix.
+message CheckpointBatch {
+  uint64 epoch = 1;
+  string from_worker = 2;
+  string run_id = 3;
+  repeated CheckpointKV pieces = 4;
+}
+
+message CheckpointReply {
+  bool accepted = 1;                 // false: wrong epoch or run, nothing was stored
+  uint64 current_epoch = 2;
+  repeated KVLength held = 3;        // per request in the batch: positions held now
+}
+
+message CheckpointQuery {
+  uint32 layer_start = 1;
+  uint32 layer_end = 2;
+  string run_id = 3;
+}
+
+message CheckpointList {
+  repeated KVLength held = 1;        // per request: KV positions this worker can restore
+}
+
+// ---------------------------------------------------------------- status (tests, launcher)
+
+message StatusRequest {}
+
+message WorkerStatus {
+  string worker_id = 1;
+  string role = 2;
+  string address = 3;
+  string gpu_name = 4;
+  string state = 5;                  // "alive" or "failed"
+  uint64 heartbeats = 6;
+  int64 lease_remaining_ms = 7;      // negative once the lease has run out
+  uint64 last_heartbeat_age_ms = 8;
+  uint64 incarnation = 9;
+  map<string, double> stats = 10;    // counters from the worker's latest heartbeat
+}
+
+// One reconfiguration after a failure (or a lost batch), for tests and experiments.
+message RecoveryEvent {
+  uint64 epoch = 1;                  // epoch the recovery installed
+  string reason = 2;                 // e.g. "stage1 lease expired"
+  repeated string replaced = 3;      // "stage1->standby": failed worker, then its replacement
+  double detect_s = 4;               // last heartbeat of the failed worker -> failure declared
+  double reconfigure_s = 5;          // the successful Reconfigure round, including a spare
+                                     // loading weights
+  double wait_s = 11;                // first sign of trouble -> that round started (waiting
+                                     // for a lease to run out, or for a spare)
+  double catch_up_s = 6;             // new epoch -> every replayed request back where it was
+  bool caught_up = 7;                // false while requests are still replaying
+  uint32 replayed_requests = 8;
+  uint32 replayed_tokens = 9;        // generated tokens recomputed by the replay
+  uint32 replay_mismatches = 10;     // recomputed tokens that differ from the ones already sent
+  string strategy = 12;              // "A", "B" or "C"
+  uint64 kept_tokens = 13;           // KV positions kept or restored instead of recomputed,
+                                     // summed over requests
+  double checkpoint_query_s = 14;    // asking replacements which checkpoints they hold
+  bool planned = 15;                 // nothing failed: e.g. a new standby was armed
+}
+
+message StatusReply {
+  uint64 epoch = 1;
+  repeated WorkerStatus workers = 2;
+  repeated string pipeline = 3;      // worker id serving each stage, first to last
+  repeated RecoveryEvent recoveries = 4;
+  map<string, uint64> counters = 5;  // scheduler counters (tokens, stale results rejected, ...)
+  string standby = 6;                // worker keeping KV checkpoints (strategy C), if any
+  string strategy = 7;
+  string run_id = 8;
+  bool recovering = 9;               // a new epoch is being installed
+}
+
+// ---------------------------------------------------------------- services
+
+service Coordinator {
+  rpc Submit(SubmitRequest) returns (stream TokenEvent);
+  rpc ReportTokens(TokenResult) returns (Ack);
+  rpc GrantCredit(Credit) returns (Ack);
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatReply);
+  rpc Status(StatusRequest) returns (StatusReply);
+}
+
+service Stage {
+  rpc Forward(ForwardBatch) returns (Ack);
+  rpc GrantCredit(Credit) returns (Ack);
+  rpc Reconfigure(ReconfigureRequest) returns (Ack);
+  rpc Release(ReleaseRequest) returns (Ack);
+}
+
+// Every worker runs this service: the standby keeps checkpoints in host RAM, and any worker
+// can say which checkpoints it holds (RAM, or local disk for strategy B).
+service Standby {
+  rpc StreamCheckpoints(stream CheckpointKV) returns (Ack);   // unused: see PutCheckpoints
+  rpc PutCheckpoints(CheckpointBatch) returns (CheckpointReply);
+  rpc ListCheckpoints(CheckpointQuery) returns (CheckpointList);
+}

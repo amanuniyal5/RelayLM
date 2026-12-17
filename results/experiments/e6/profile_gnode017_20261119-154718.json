@@ -1,0 +1,56 @@
+{
+ "host": "gnode017",
+ "gpu": "NVIDIA GeForce GTX 1080 Ti",
+ "model": "Qwen/Qwen2.5-1.5B",
+ "num_layers": 28,
+ "batch": 12,
+ "prompt": 19,
+ "context": 51,
+ "middle": {
+  "1": {
+   "decode_ms": 11.795,
+   "prefill_ms": 16.8
+  },
+  "2": {
+   "decode_ms": 19.8352,
+   "prefill_ms": 25.686
+  },
+  "4": {
+   "decode_ms": 36.3025,
+   "prefill_ms": 42.9868
+  },
+  "7": {
+   "decode_ms": 60.8609,
+   "prefill_ms": 69.8405
+  },
+  "10": {
+   "decode_ms": 85.278,
+   "prefill_ms": 97.1942
+  },
+  "14": {
+   "decode_ms": 118.1544,
+   "prefill_ms": 131.9696
+  }
+ },
+ "span": 7,
+ "first": {
+  "decode_ms": 60.7629,
+  "prefill_ms": 69.8267
+ },
+ "last": {
+  "decode_ms": 64.9346,
+  "prefill_ms": 74.3899
+ },
+ "decode": {
+  "fixed_ms": 3.5482,
+  "per_layer_ms": 8.1825,
+  "first_extra_ms": -0.0631,
+  "last_extra_ms": 4.1086
+ },
+ "prefill": {
+  "fixed_ms": 7.8124,
+  "per_layer_ms": 8.8843,
+  "first_extra_ms": -0.1757,
+  "last_extra_ms": 4.3875
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B",
+  "revision": "main",
+  "commit": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "dtype": "float32",
+  "attn_implementation": "eager",
+  "max_new_tokens": 64,
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 2080 Ti",
+  "host": "gnode056",
+  "torch": "2.4.1+cu118",
+  "transformers": "4.46.3",
+  "repeats_identical": 2,
+  "seconds": 100.2,
+  "created": "2026-11-07T08:45:33+00:00"
+}

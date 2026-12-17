@@ -1,0 +1,53 @@
+# Final-run layout: 3 stages plus the standby on one 4-GPU node. Qwen2.5-1.5B has 28
+# layers, split 10/9/9 (per-layer cost dominates; the first stage's embedding lookup is
+# cheap and the last stage's output head is one matrix multiply). The standby holds all
+# 28 layers (6.2 GB in fp32) so a promotion loads nothing.
+
+[model]
+name = "Qwen/Qwen2.5-1.5B"
+revision = "8faed761d45a263340a0528343f099c05c9a4323"  # snapshot the golden outputs were made from
+dtype = "float32"
+
+[timing]
+heartbeat_interval_s = 0.5
+lease_s = 2.0
+safety_margin_s = 0.5
+
+[recovery]
+strategy = "C"
+checkpoint_interval = 4
+
+[coordinator]
+host = "localhost"
+port = 50050
+
+[[workers]]
+id = "stage0"
+role = "stage"
+host = "localhost"
+port = 50051
+gpu = 0
+layers = [0, 10]
+
+[[workers]]
+id = "stage1"
+role = "stage"
+host = "localhost"
+port = 50052
+gpu = 1
+layers = [10, 19]
+
+[[workers]]
+id = "stage2"
+role = "stage"
+host = "localhost"
+port = 50053
+gpu = 2
+layers = [19, 28]
+
+[[workers]]
+id = "standby"
+role = "standby"
+host = "localhost"
+port = 50054
+gpu = 3

@@ -1,0 +1,47 @@
+# Development layout: 3 stages plus the standby on one machine (4 GPUs on an Ada node,
+# or CPU on a laptop). Qwen2.5-0.5B has 24 layers.
+
+[model]
+name = "Qwen/Qwen2.5-0.5B"
+revision = "060db6499f32faf8b98477b0a26969ef7d8b9987"  # snapshot the golden outputs were made from
+dtype = "float32"
+
+[timing]
+heartbeat_interval_s = 0.5
+lease_s = 2.0
+safety_margin_s = 0.5
+
+[coordinator]
+host = "localhost"
+port = 50050
+
+[[workers]]
+id = "stage0"
+role = "stage"
+host = "localhost"
+port = 50051
+gpu = 0
+layers = [0, 8]
+
+[[workers]]
+id = "stage1"
+role = "stage"
+host = "localhost"
+port = 50052
+gpu = 1
+layers = [8, 16]
+
+[[workers]]
+id = "stage2"
+role = "stage"
+host = "localhost"
+port = 50053
+gpu = 2
+layers = [16, 24]
+
+[[workers]]
+id = "standby"
+role = "standby"
+host = "localhost"
+port = 50054
+gpu = 3

@@ -1,0 +1,20 @@
+{"id": "p01", "prompt": "The capital of France is"}
+{"id": "p02", "prompt": "def fibonacci(n):\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n"}
+{"id": "p03", "prompt": "Q: What is 17 multiplied by 23?\nA:"}
+{"id": "p04", "prompt": "Once upon a time, in a small village at the edge of a forest, there lived"}
+{"id": "p05", "prompt": "A distributed system is"}
+{"id": "p06", "prompt": "Translate to French: The weather is nice today.\nFrench:"}
+{"id": "p07", "prompt": "List three properties of a good hash function:\n1."}
+{"id": "p08", "prompt": "The Raft consensus algorithm elects a leader by"}
+{"id": "p09", "prompt": "import numpy as np\n\n# Compute the mean and standard deviation of a list of numbers\ndata = [2.5, 3.1, 4.7, 5.0, 6.2]\n"}
+{"id": "p10", "prompt": "Photosynthesis converts"}
+{"id": "p11", "prompt": "In 1969, Apollo 11"}
+{"id": "p12", "prompt": "SELECT name, COUNT(*) AS orders\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\n"}
+{"id": "p13", "prompt": "The main difference between TCP and UDP is"}
+{"id": "p14", "prompt": "Write a haiku about autumn leaves:\n"}
+{"id": "p15", "prompt": "Water boils at 100 degrees Celsius at sea level because"}
+{"id": "p16", "prompt": "Summary of the meeting:\n- The team agreed to move the release to next Friday.\n- Testing found two bugs in the login flow, both now fixed.\n- Documentation for the new API is still incomplete and needs an owner.\n- Customer feedback on the beta was mostly positive, with requests for dark mode.\n- Infrastructure costs rose 12% last month due to increased traffic.\n\nAction items:\n1."}
+{"id": "p17", "prompt": "A GPU differs from a CPU in that"}
+{"id": "p18", "prompt": "The quick brown fox"}
+{"id": "p19", "prompt": "Explain why the sky is blue in one paragraph.\n\n"}
+{"id": "p20", "prompt": "Background: Large language models generate text one token at a time. During generation, each layer keeps a key-value cache so that earlier tokens do not need to be recomputed. When a model is split across several GPUs in a pipeline, each GPU holds the cache for its own layers. If one GPU fails, the cache for its layers is lost and must be rebuilt, either by recomputing it from the prompt and the tokens generated so far, or by restoring it from a checkpoint.\n\nQuestion: What are the trade-offs between recomputing the cache and restoring it from a checkpoint?\nAnswer:"}

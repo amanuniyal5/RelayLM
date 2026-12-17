@@ -1,0 +1,709 @@
+{
+  "host": "gnode042",
+  "gpu": "NVIDIA GeForce GTX 1080 Ti",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "golden": "golden/Qwen--Qwen2.5-1.5B/gtx-1080-ti.jsonl",
+  "max_new_tokens": 64,
+  "seed": 1,
+  "checkpoint_interval": 4,
+  "timing": {
+    "heartbeat_s": 0.5,
+    "lease_s": 2.0,
+    "safety_margin_s": 0.5
+  },
+  "replay": "exact",
+  "created": "20261108-161846",
+  "strategies": {
+    "A": {
+      "kill_one_at_a_time": [
+        {
+          "prompt": "p05",
+          "victim": "stage1",
+          "killed_after_tokens": 56,
+          "exact": true,
+          "error": "",
+          "client_max_gap_s": 9.867,
+          "recovery": {
+            "epoch": 2,
+            "reason": "stage1 lease expired",
+            "replaced": [
+              "stage1->standby"
+            ],
+            "detect_s": 2.659,
+            "wait_s": 0.0,
+            "reconfigure_s": 0.007,
+            "catch_up_s": 7.085,
+            "caught_up": true,
+            "replayed_requests": 1,
+            "replayed_tokens": 56,
+            "replay_mismatches": 0,
+            "strategy": "A",
+            "kept_tokens": 0,
+            "checkpoint_query_s": 0.0,
+            "planned": false
+          }
+        },
+        {
+          "prompt": "p03",
+          "victim": "stage2",
+          "killed_after_tokens": 23,
+          "exact": true,
+          "error": "",
+          "client_max_gap_s": 8.095,
+          "recovery": {
+            "epoch": 3,
+            "reason": "stage2 lease expired",
+            "replaced": [
+              "stage2->stage1"
+            ],
+            "detect_s": 2.602,
+            "wait_s": 0.0,
+            "reconfigure_s": 2.759,
+            "catch_up_s": 2.737,
+            "caught_up": true,
+            "replayed_requests": 1,
+            "replayed_tokens": 23,
+            "replay_mismatches": 0,
+            "strategy": "A",
+            "kept_tokens": 0,
+            "checkpoint_query_s": 0.0,
+            "planned": false
+          }
+        },
+        {
+          "prompt": "p09",
+          "victim": "standby",
+          "killed_after_tokens": 20,
+          "exact": true,
+          "error": "",
+          "client_max_gap_s": 6.564,
+          "recovery": {
+            "epoch": 4,
+            "reason": "standby lease expired",
+            "replaced": [
+              "standby->stage2"
+            ],
+            "detect_s": 2.57,
+            "wait_s": 0.0,
+            "reconfigure_s": 1.805,
+            "catch_up_s": 2.487,
+            "caught_up": true,
+            "replayed_requests": 1,
+            "replayed_tokens": 20,
+            "replay_mismatches": 0,
+            "strategy": "A",
+            "kept_tokens": 0,
+            "checkpoint_query_s": 0.0,
+            "planned": false
+          }
+        },
+        {
+          "prompt": "p04",
+          "victim": "stage0",
+          "killed_after_tokens": 14,
+          "exact": true,
+          "error": "",
+          "client_max_gap_s": 1.798,
+          "recovery": {
+            "epoch": 6,
+            "reason": "first stage did not accept batch 251",
+            "replaced": [
+              "stage0->standby"
+            ],
+            "detect_s": 0.0,
+            "wait_s": 0.004,
+            "reconfigure_s": 0.006,
+            "catch_up_s": 1.576,
+            "caught_up": true,
+            "replayed_requests": 1,
+            "replayed_tokens": 14,
+            "replay_mismatches": 0,
+            "strategy": "A",
+            "kept_tokens": 0,
+            "checkpoint_query_s": 0.0,
+            "planned": false
+          }
+        }
+      ],
+      "kill_batched": {
+        "victim": "stage2",
+        "killed_after_total_tokens": 87,
+        "match": {
+          "prompts": 20,
+          "exact_matches": 20,
+          "token_match_rate": 1.0,
+          "errors": []
+        },
+        "max_client_gap_s": 5.671,
+        "recovery": {
+          "epoch": 7,
+          "reason": "stage2 lease expired",
+          "replaced": [
+            "stage2->stage0"
+          ],
+          "detect_s": 2.59,
+          "wait_s": 0.0,
+          "reconfigure_s": 1.758,
+          "catch_up_s": 1.399,
+          "caught_up": true,
+          "replayed_requests": 20,
+          "replayed_tokens": 97,
+          "replay_mismatches": 0,
+          "strategy": "A",
+          "kept_tokens": 0,
+          "checkpoint_query_s": 0.0,
+          "planned": false
+        }
+      },
+      "restarts": [
+        [
+          "stage1",
+          -9
+        ],
+        [
+          "stage2",
+          -9
+        ],
+        [
+          "standby",
+          -9
+        ],
+        [
+          "stage0",
+          -9
+        ],
+        [
+          "stage2",
+          -9
+        ]
+      ],
+      "final_status": {
+        "epoch": 7,
+        "pipeline": [
+          "standby",
+          "stage0",
+          "stage1"
+        ],
+        "standby": "",
+        "counters": {
+          "duplicates_rejected": 0,
+          "stale_rejected": 0,
+          "heartbeats_rejected": 0,
+          "send_failures": 1,
+          "finished": 24,
+          "tokens": 1215,
+          "batches": 527,
+          "reconfigure_attempts": 7,
+          "retries": 0,
+          "kv_fallbacks": 0,
+          "replay_mismatches": 0,
+          "replayed_tokens": 210,
+          "recoveries": 5
+        }
+      }
+    },
+    "B": {
+      "kill_one_at_a_time": [
+        {
+          "prompt": "p05",
+          "victim": "stage1",
+          "killed_after_tokens": 56,
+          "exact": true,
+          "error": "",
+          "client_max_gap_s": 5.022,
+          "recovery": {
+            "epoch": 2,
+            "reason": "stage1 lease expired; stage1 restarted",
+            "replaced": [],
+            "detect_s": 2.622,
+            "wait_s": 1.982,
+            "reconfigure_s": 0.017,
+            "catch_up_s": 0.355,
+            "caught_up": true,
+            "replayed_requests": 1,
+            "replayed_tokens": 3,
+            "replay_mismatches": 0,
+            "strategy": "B",
+            "kept_tokens": 56,
+            "checkpoint_query_s": 0.002,
+            "planned": false
+          }
+        },
+        {
+          "prompt": "p03",
+          "victim": "stage1",
+          "killed_after_tokens": 23,
+          "exact": true,
+          "error": "",
+          "client_max_gap_s": 4.793,
+          "recovery": {
+            "epoch": 3,
+            "reason": "stage1 lease expired; stage1 restarted",
+            "replaced": [],
+            "detect_s": 2.511,
+            "wait_s": 2.09,
+            "reconfigure_s": 0.014,
+            "catch_up_s": 0.305,
+            "caught_up": true,
+            "replayed_requests": 1,
+            "replayed_tokens": 2,
+            "replay_mismatches": 0,
+            "strategy": "B",
+            "kept_tokens": 35,
+            "checkpoint_query_s": 0.002,
+            "planned": false
+          }
+        },
+        {
+          "prompt": "p09",
+          "victim": "stage2",
+          "killed_after_tokens": 20,
+          "exact": true,
+          "error": "",
+          "client_max_gap_s": 6.132,
+          "recovery": {
+            "epoch": 4,
+            "reason": "stage2 lease expired; stage2 restarted",
+            "replaced": [],
+            "detect_s": 2.543,
+            "wait_s": 3.081,
+            "reconfigure_s": 0.013,
+            "catch_up_s": 0.439,
+            "caught_up": true,
+            "replayed_requests": 1,
+            "replayed_tokens": 3,
+            "replay_mismatches": 0,
+            "strategy": "B",
+            "kept_tokens": 61,
+            "checkpoint_query_s": 0.002,
+            "planned": false
+          }
+        },
+        {
+          "prompt": "p04",
+          "victim": "stage0",
+          "killed_after_tokens": 14,
+          "exact": true,
+          "error": "",
+          "client_max_gap_s": 6.362,
+          "recovery": {
+            "epoch": 9,
+            "reason": "first stage did not accept batch 160; stage0 lease expired; stage0 restarted",
+            "replaced": [],
+            "detect_s": 2.578,
+            "wait_s": 5.942,
+            "reconfigure_s": 0.014,
+            "catch_up_s": 0.224,
+            "caught_up": true,
+            "replayed_requests": 1,
+            "replayed_tokens": 1,
+            "replay_mismatches": 0,
+            "strategy": "B",
+            "kept_tokens": 30,
+            "checkpoint_query_s": 0.002,
+            "planned": false
+          }
+        }
+      ],
+      "kill_batched": {
+        "victim": "stage1",
+        "killed_after_total_tokens": 87,
+        "match": {
+          "prompts": 20,
+          "exact_matches": 20,
+          "token_match_rate": 1.0,
+          "errors": []
+        },
+        "max_client_gap_s": 5.642,
+        "recovery": {
+          "epoch": 10,
+          "reason": "stage1 lease expired; stage1 restarted",
+          "replaced": [],
+          "detect_s": 2.727,
+          "wait_s": 2.027,
+          "reconfigure_s": 0.085,
+          "catch_up_s": 0.83,
+          "caught_up": true,
+          "replayed_requests": 20,
+          "replayed_tokens": 34,
+          "replay_mismatches": 0,
+          "strategy": "B",
+          "kept_tokens": 459,
+          "checkpoint_query_s": 0.003,
+          "planned": false
+        }
+      },
+      "restarts": [
+        [
+          "stage1",
+          -9
+        ],
+        [
+          "stage1",
+          -9
+        ],
+        [
+          "stage2",
+          -9
+        ],
+        [
+          "stage0",
+          -9
+        ],
+        [
+          "stage1",
+          -9
+        ]
+      ],
+      "final_status": {
+        "epoch": 10,
+        "pipeline": [
+          "stage0",
+          "stage1",
+          "stage2"
+        ],
+        "standby": "",
+        "counters": {
+          "duplicates_rejected": 0,
+          "stale_rejected": 0,
+          "heartbeats_rejected": 0,
+          "send_failures": 1,
+          "finished": 24,
+          "tokens": 1215,
+          "batches": 415,
+          "reconfigure_attempts": 10,
+          "retries": 0,
+          "kv_fallbacks": 0,
+          "replay_mismatches": 0,
+          "replayed_tokens": 43,
+          "recoveries": 5
+        }
+      }
+    },
+    "C": {
+      "kill_one_at_a_time": [
+        {
+          "prompt": "p05",
+          "victim": "stage1",
+          "killed_after_tokens": 56,
+          "exact": true,
+          "error": "",
+          "client_max_gap_s": 3.05,
+          "recovery": {
+            "epoch": 3,
+            "reason": "stage1 lease expired",
+            "replaced": [
+              "stage1->standby"
+            ],
+            "detect_s": 2.638,
+            "wait_s": 0.017,
+            "reconfigure_s": 0.021,
+            "catch_up_s": 0.435,
+            "caught_up": true,
+            "replayed_requests": 1,
+            "replayed_tokens": 3,
+            "replay_mismatches": 0,
+            "strategy": "C",
+            "kept_tokens": 56,
+            "checkpoint_query_s": 0.001,
+            "planned": false
+          }
+        },
+        {
+          "prompt": "p03",
+          "victim": "stage2",
+          "killed_after_tokens": 23,
+          "exact": true,
+          "error": "",
+          "client_max_gap_s": 3.383,
+          "recovery": {
+            "epoch": 5,
+            "reason": "stage2 lease expired",
+            "replaced": [
+              "stage2->stage1"
+            ],
+            "detect_s": 2.623,
+            "wait_s": 0.027,
+            "reconfigure_s": 0.418,
+            "catch_up_s": 0.442,
+            "caught_up": true,
+            "replayed_requests": 1,
+            "replayed_tokens": 2,
+            "replay_mismatches": 0,
+            "strategy": "C",
+            "kept_tokens": 35,
+            "checkpoint_query_s": 0.002,
+            "planned": false
+          }
+        },
+        {
+          "prompt": "p09",
+          "victim": "standby",
+          "killed_after_tokens": 20,
+          "exact": true,
+          "error": "",
+          "client_max_gap_s": 3.725,
+          "recovery": {
+            "epoch": 7,
+            "reason": "standby lease expired",
+            "replaced": [
+              "standby->stage2"
+            ],
+            "detect_s": 2.56,
+            "wait_s": 0.027,
+            "reconfigure_s": 1.101,
+            "catch_up_s": 0.366,
+            "caught_up": true,
+            "replayed_requests": 1,
+            "replayed_tokens": 3,
+            "replay_mismatches": 0,
+            "strategy": "C",
+            "kept_tokens": 61,
+            "checkpoint_query_s": 0.002,
+            "planned": false
+          }
+        },
+        {
+          "prompt": "p04",
+          "victim": "stage0",
+          "killed_after_tokens": 14,
+          "exact": true,
+          "error": "",
+          "client_max_gap_s": 2.617,
+          "recovery": {
+            "epoch": 9,
+            "reason": "stage0 lease expired",
+            "replaced": [
+              "stage0->standby"
+            ],
+            "detect_s": 2.504,
+            "wait_s": 0.039,
+            "reconfigure_s": 0.027,
+            "catch_up_s": 0.297,
+            "caught_up": true,
+            "replayed_requests": 1,
+            "replayed_tokens": 1,
+            "replay_mismatches": 0,
+            "strategy": "C",
+            "kept_tokens": 30,
+            "checkpoint_query_s": 0.002,
+            "planned": false
+          }
+        }
+      ],
+      "kill_batched": {
+        "victim": "stage2",
+        "killed_after_total_tokens": 87,
+        "match": {
+          "prompts": 20,
+          "exact_matches": 20,
+          "token_match_rate": 1.0,
+          "errors": []
+        },
+        "max_client_gap_s": 3.318,
+        "recovery": {
+          "epoch": 11,
+          "reason": "stage2 lease expired",
+          "replaced": [
+            "stage2->stage0"
+          ],
+          "detect_s": 2.597,
+          "wait_s": 0.03,
+          "reconfigure_s": 0.06,
+          "catch_up_s": 0.655,
+          "caught_up": true,
+          "replayed_requests": 20,
+          "replayed_tokens": 15,
+          "replay_mismatches": 0,
+          "strategy": "C",
+          "kept_tokens": 483,
+          "checkpoint_query_s": 0.002,
+          "planned": false
+        }
+      },
+      "kill_coordinator": {
+        "killed_after_total_tokens": 179,
+        "restarted": true,
+        "streams_resumed": 20,
+        "reconnect_attempts": 440,
+        "match": {
+          "prompts": 20,
+          "exact_matches": 20,
+          "token_match_rate": 1.0,
+          "errors": []
+        },
+        "epoch_before": 12,
+        "epoch_after": 13,
+        "max_client_gap_s": 6.467,
+        "recovery": {
+          "epoch": 13,
+          "reason": "coordinator restarted",
+          "replaced": [],
+          "detect_s": 0.0,
+          "wait_s": 0.049,
+          "reconfigure_s": 0.017,
+          "catch_up_s": 0.0,
+          "caught_up": true,
+          "replayed_requests": 20,
+          "replayed_tokens": 0,
+          "replay_mismatches": 0,
+          "strategy": "C",
+          "kept_tokens": 584,
+          "checkpoint_query_s": 0.0,
+          "planned": false
+        }
+      },
+      "restarts": [
+        [
+          "stage1",
+          -9
+        ],
+        [
+          "stage2",
+          -9
+        ],
+        [
+          "standby",
+          -9
+        ],
+        [
+          "stage0",
+          -9
+        ],
+        [
+          "stage2",
+          -9
+        ],
+        [
+          "coordinator",
+          -9
+        ]
+      ],
+      "final_status": {
+        "epoch": 13,
+        "pipeline": [
+          "standby",
+          "stage0",
+          "stage1"
+        ],
+        "standby": "stage2",
+        "counters": {
+          "wal_fsync_s": 4458,
+          "duplicates_rejected": 0,
+          "tokens": 836,
+          "heartbeats_rejected": 0,
+          "finished": 20,
+          "batches": 165,
+          "reconfigure_attempts": 1,
+          "retries": 0,
+          "replay_mismatches": 0,
+          "wal_writes": 167,
+          "stale_rejected": 0,
+          "send_failures": 0,
+          "wal_bytes": 27353,
+          "kv_fallbacks": 0,
+          "wal_records": 187,
+          "replayed_tokens": 0,
+          "recoveries": 1
+        }
+      }
+    }
+  },
+  "proxy": {
+    "dropped": 15,
+    "calls": 1098,
+    "match": {
+      "prompts": 20,
+      "exact_matches": 20,
+      "token_match_rate": 1.0,
+      "errors": []
+    },
+    "retries": 15,
+    "duplicates_rejected": 0,
+    "reconfigurations": 0,
+    "seconds": 23.1,
+    "proxy_stats": {
+      "stage0": {
+        "Reconfigure": {
+          "forwarded": 1,
+          "dropped": 0,
+          "delay_ms": 0.0
+        },
+        "Forward": {
+          "forwarded": 207,
+          "dropped": 3,
+          "delay_ms": 419.4900179477823
+        },
+        "Release": {
+          "forwarded": 13,
+          "dropped": 0,
+          "delay_ms": 0.0
+        }
+      },
+      "stage1": {
+        "Reconfigure": {
+          "forwarded": 1,
+          "dropped": 0,
+          "delay_ms": 0.0
+        },
+        "Forward": {
+          "forwarded": 202,
+          "dropped": 5,
+          "delay_ms": 406.57862964822965
+        },
+        "Release": {
+          "forwarded": 13,
+          "dropped": 0,
+          "delay_ms": 0.0
+        }
+      },
+      "stage2": {
+        "Reconfigure": {
+          "forwarded": 1,
+          "dropped": 0,
+          "delay_ms": 0.0
+        },
+        "Forward": {
+          "forwarded": 196,
+          "dropped": 6,
+          "delay_ms": 412.69795540672317
+        },
+        "Release": {
+          "forwarded": 13,
+          "dropped": 0,
+          "delay_ms": 0.0
+        }
+      },
+      "coordinator": {
+        "Status": {
+          "forwarded": 13,
+          "dropped": 0,
+          "delay_ms": 0.0
+        },
+        "Heartbeat": {
+          "forwarded": 208,
+          "dropped": 0,
+          "delay_ms": 0.0
+        },
+        "ReportTokens": {
+          "forwarded": 195,
+          "dropped": 1,
+          "delay_ms": 393.31377552773336
+        },
+        "Submit": {
+          "forwarded": 20,
+          "dropped": 0,
+          "delay_ms": 0.0
+        }
+      }
+    }
+  },
+  "checks": {
+    "kills_exact": true,
+    "batched_clean": true,
+    "checkpoints_cut_replay": true,
+    "coordinator_restart_exact": true,
+    "proxy_exact": true
+  },
+  "pass": true
+}
